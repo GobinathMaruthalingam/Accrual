@@ -167,18 +167,19 @@ def load_passbook_in_memory(file_path: str) -> pd.DataFrame:
     return df
 
 
-def calculate_od_interest(file_path: str, annual_rate: float):
+def calculate_od_interest_from_df(df: pd.DataFrame, annual_rate: float):
     """
-    Executes the data processing and mathematical calculation logic.
+    Executes the data processing and mathematical calculation logic on a DataFrame.
     
     Args:
-        file_path (str): Local path to the passbook file.
+        df (pd.DataFrame): Passbook DataFrame containing 'Date' and 'Balance' columns.
         annual_rate (float): Annual interest rate (e.g., 9.5).
+        
+    Returns:
+        tuple: (total_days, current_principal, total_interest, df_continuous)
     """
-    # 1. Parse and load into memory
-    df = load_passbook_in_memory(file_path)
-    
     # 2. Extract and sanitize core columns
+    df = df.copy()
     df['Balance'] = df['Balance'].apply(clean_currency)
     
     # Safely parse dates; unparseable dates become NaT, which are dropped
@@ -230,6 +231,25 @@ def calculate_od_interest(file_path: str, annual_rate: float):
     total_days = len(df_continuous)
     current_principal = df_continuous['Borrowed_Amount'].iloc[-1]
     total_interest = df_continuous['Daily_Interest'].sum()
+    
+    return total_days, current_principal, total_interest, df_continuous
+
+
+def calculate_od_interest(file_path: str, annual_rate: float):
+    """
+    Executes the data processing and mathematical calculation logic from a file.
+    
+    Args:
+        file_path (str): Local path to the passbook file.
+        annual_rate (float): Annual interest rate (e.g., 9.5).
+    """
+    # 1. Parse and load into memory
+    df = load_passbook_in_memory(file_path)
+    
+    total_days, current_principal, total_interest, df_continuous = calculate_od_interest_from_df(df, annual_rate)
+    
+    first_date = df_continuous.index.min()
+    current_date = df_continuous.index.max()
     
     # Output presentation
     print("\n" + "="*55)
