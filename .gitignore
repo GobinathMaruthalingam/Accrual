@@ -1,7 +1,11 @@
 __pycache__/
+.pytest_cache/
+# Bank statements never belong in the repo. The one sample is made up.
 *.csv
+*.xls
 *.xlsx
 *.pdf
+!sample/passbook.csv
 .venv/
 env/
 .DS_Store

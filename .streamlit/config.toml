@@ -1,0 +1,13 @@
+[server]
+# Only this computer can open the page. By default Streamlit shows it to the whole network.
+address = "localhost"
+
+[browser]
+# Streamlit also sends usage statistics by default.
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+primaryColor = "#2F855A"

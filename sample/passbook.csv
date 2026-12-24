@@ -1,0 +1,10 @@
+Date,Particulars,Withdrawal,Deposit,Balance
+01-10-2026,Balance brought forward,,,"45,000.00 DR"
+03-10-2026,NEFT to supplier,"30,000.00",,"75,000.00 DR"
+07-10-2026,Counter collections,,"20,000.00","55,000.00 DR"
+07-10-2026,Shop rent,"25,000.00",,"80,000.00 DR"
+12-10-2026,Customer receipt,,"95,000.00","15,000.00 CR"
+15-10-2026,Salaries,"60,000.00",,"45,000.00 DR"
+21-10-2026,Stock purchase,"38,500.50",,"83,500.50 DR"
+27-10-2026,Counter collections,,"33,250.25","50,250.25 DR"
+31-10-2026,Bank charges,118.00,,"50,368.25 DR"
